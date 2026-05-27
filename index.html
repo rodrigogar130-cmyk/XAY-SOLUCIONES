@@ -1,0 +1,2443 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XAY Soluciones | Academia Técnica de Electrodomésticos</title>
+<meta name="description" content="Aprende reparación y mantenimiento de electrodomésticos con XAY Soluciones. Cursos, talleres, refacciones y herramientas profesionales.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Barlow:wght@300;400;500;600;700;900&family=Barlow+Condensed:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --azul: #0249AB;
+  --azul-oscuro: #012d74;
+  --celeste: #72E0EE;
+  --naranja: #EF9560;
+  --blanco: #F9FBFB;
+  --negro: #0a0a0a;
+  --gris: #1a1a2e;
+  --gris-medio: #2a2a3e;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Barlow', sans-serif;
+  background: var(--negro);
+  color: var(--blanco);
+  overflow-x: hidden;
+}
+
+/* =========== NAVBAR =========== */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 40px;
+  background: rgba(2,73,171,0.12);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(114,224,238,0.15);
+  transition: all 0.3s;
+}
+
+nav.scrolled {
+  background: rgba(1,45,116,0.95);
+  padding: 12px 40px;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.nav-logo-text {
+  font-family: 'Black Ops One', sans-serif;
+  font-size: 22px;
+  color: var(--blanco);
+  letter-spacing: 1px;
+}
+
+.nav-logo-text span { color: var(--celeste); }
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: rgba(249,251,251,0.8);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover { color: var(--celeste); }
+
+.nav-cta {
+  background: var(--naranja);
+  color: var(--negro) !important;
+  padding: 10px 22px;
+  border-radius: 4px;
+  font-weight: 700 !important;
+}
+
+.nav-cta:hover { background: #d4794a !important; }
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.hamburger span {
+  width: 26px;
+  height: 2px;
+  background: var(--blanco);
+  transition: all 0.3s;
+}
+
+/* =========== HERO =========== */
+#hero {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: 120px 40px 80px;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #010a1a 0%, #012d74 40%, #0249AB 70%, #01152f 100%);
+  z-index: 0;
+}
+
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(rgba(114,224,238,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(114,224,238,0.06) 1px, transparent 1px);
+  background-size: 60px 60px;
+  z-index: 1;
+}
+
+.hero-glow {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(114,224,238,0.12) 0%, transparent 70%);
+  top: -100px;
+  right: -100px;
+  z-index: 1;
+}
+
+.hero-glow-2 {
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(239,149,96,0.1) 0%, transparent 70%);
+  bottom: -50px;
+  left: 20%;
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(114,224,238,0.1);
+  border: 1px solid rgba(114,224,238,0.3);
+  padding: 6px 16px;
+  border-radius: 100px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--celeste);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 24px;
+}
+
+.hero-badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--celeste);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.5); }
+}
+
+.hero-title {
+  font-family: 'Black Ops One', sans-serif;
+  font-size: clamp(36px, 5vw, 64px);
+  line-height: 1.05;
+  color: var(--blanco);
+  margin-bottom: 8px;
+}
+
+.hero-title .accent { color: var(--celeste); }
+.hero-title .accent-orange { color: var(--naranja); }
+
+.hero-subtitle {
+  font-size: clamp(16px, 2vw, 20px);
+  color: rgba(249,251,251,0.75);
+  font-weight: 300;
+  line-height: 1.6;
+  margin-bottom: 40px;
+  max-width: 520px;
+}
+
+.hero-btns {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  background: var(--naranja);
+  color: var(--negro);
+  padding: 14px 28px;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 15px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.25s;
+  border: 2px solid var(--naranja);
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background: transparent;
+  color: var(--naranja);
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--blanco);
+  padding: 14px 28px;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.25s;
+  border: 2px solid rgba(249,251,251,0.3);
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  border-color: var(--celeste);
+  color: var(--celeste);
+  transform: translateY(-2px);
+}
+
+.btn-whatsapp {
+  background: #25D366;
+  color: white;
+  padding: 14px 28px;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 15px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.25s;
+  border: 2px solid #25D366;
+  cursor: pointer;
+}
+
+.btn-whatsapp:hover {
+  background: transparent;
+  color: #25D366;
+  transform: translateY(-2px);
+}
+
+.hero-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.hero-shield {
+  width: 280px;
+  height: 280px;
+  position: relative;
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-16px); }
+}
+
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 48px;
+}
+
+.stat {
+  text-align: left;
+}
+
+.stat-num {
+  font-family: 'Black Ops One', sans-serif;
+  font-size: 32px;
+  color: var(--celeste);
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: rgba(249,251,251,0.5);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: 4px;
+}
+
+/* =========== SECTION BASE =========== */
+section {
+  padding: 100px 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.full-section {
+  max-width: none;
+  padding: 100px 0;
+}
+
+.full-section .inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+.section-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--celeste);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.section-title {
+  font-family: 'Black Ops One', sans-serif;
+  font-size: clamp(28px, 4vw, 48px);
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+
+.section-title .accent { color: var(--celeste); }
+.section-title .accent-orange { color: var(--naranja); }
+
+.section-desc {
+  color: rgba(249,251,251,0.65);
+  font-size: 17px;
+  line-height: 1.7;
+  max-width: 600px;
+}
+
+/* =========== QUIÉNES SOMOS =========== */
+#quienes {
+  background: linear-gradient(180deg, var(--negro) 0%, #050d20 100%);
+  max-width: none;
+  padding: 100px 40px;
+}
+
+#quienes .inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.quienes-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.timeline-item {
+  display: flex;
+  gap: 20px;
+  padding-bottom: 32px;
+  position: relative;
+}
+
+.timeline-item:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 19px;
+  top: 40px;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--azul), transparent);
+}
+
+.timeline-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--azul);
+  border: 2px solid var(--celeste);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 18px;
+}
+
+.timeline-content h4 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--blanco);
+  margin-bottom: 6px;
+}
+
+.timeline-content p {
+  font-size: 14px;
+  color: rgba(249,251,251,0.6);
+  line-height: 1.6;
+}
+
+.values-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.value-card {
+  background: rgba(2,73,171,0.15);
+  border: 1px solid rgba(114,224,238,0.15);
+  border-radius: 8px;
+  padding: 20px;
+  transition: all 0.3s;
+}
+
+.value-card:hover {
+  background: rgba(2,73,171,0.3);
+  border-color: rgba(114,224,238,0.4);
+  transform: translateY(-2px);
+}
+
+.value-icon { font-size: 28px; margin-bottom: 10px; }
+
+.value-card h4 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--celeste);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.value-card p {
+  font-size: 13px;
+  color: rgba(249,251,251,0.6);
+  line-height: 1.5;
+}
+
+/* =========== SERVICIOS =========== */
+#servicios {
+  background: #050d20;
+  max-width: none;
+  padding: 100px 40px;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  margin-top: 60px;
+}
+
+.service-card {
+  background: var(--gris);
+  border: 1px solid rgba(114,224,238,0.1);
+  border-radius: 12px;
+  padding: 32px 28px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.35s;
+  cursor: pointer;
+}
+
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--azul), var(--celeste));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s;
+}
+
+.service-card:hover {
+  border-color: rgba(114,224,238,0.35);
+  transform: translateY(-6px);
+  background: rgba(2,73,171,0.2);
+}
+
+.service-card:hover::before { transform: scaleX(1); }
+
+.service-card.featured {
+  background: linear-gradient(135deg, rgba(2,73,171,0.4), rgba(114,224,238,0.08));
+  border-color: rgba(114,224,238,0.3);
+}
+
+.service-card.featured::before { transform: scaleX(1); }
+
+.service-num {
+  font-family: 'Black Ops One', sans-serif;
+  font-size: 48px;
+  color: rgba(114,224,238,0.08);
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  line-height: 1;
+}
+
+.service-icon { font-size: 36px; margin-bottom: 16px; }
+
+.service-card h3 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--blanco);
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.service-card p {
+  font-size: 14px;
+  color: rgba(249,251,251,0.6);
+  line-height: 1.6;
+}
+
+.service-tag {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 4px 12px;
+  background: rgba(114,224,238,0.1);
+  border-radius: 100px;
+  font-size: 11px;
+  color: var(--celeste);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* =========== EMBUDO =========== */
+#embudo {
+  background: linear-gradient(180deg, #050d20 0%, var(--negro) 100%);
+  max-width: none;
+  padding: 100px 40px;
+}
+
+.funnel-wrapper {
+  max-width: 700px;
+  margin: 60px auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+.funnel-step {
+  width: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: rgba(2,73,171,0.15);
+  border: 1px solid rgba(114,224,238,0.2);
+  border-radius: 10px;
+  padding: 20px 28px;
+  margin-bottom: 4px;
+  transition: all 0.3s;
+  clip-path: polygon(0 0, 100% 0, 96% 100%, 4% 100%);
+}
+
+.funnel-step:nth-child(1) { width: 100%; }
+.funnel-step:nth-child(2) { width: 92%; }
+.funnel-step:nth-child(3) { width: 84%; }
+.funnel-step:nth-child(4) { width: 76%; }
+.funnel-step:nth-child(5) { width: 68%; }
+
+.funnel-step:hover {
+  background: rgba(2,73,171,0.35);
+  border-color: rgba(114,224,238,0.5);
+}
+
+.funnel-icon {
+  font-size: 32px;
+  flex-shrink: 0;
+}
+
+.funnel-info h4 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--blanco);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.funnel-info p {
+  font-size: 13px;
+  color: rgba(249,251,251,0.55);
+}
+
+.funnel-badge {
+  margin-left: auto;
+  padding: 4px 12px;
+  border-radius: 100px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+.funnel-step:nth-child(1) .funnel-badge { background: rgba(114,224,238,0.15); color: var(--celeste); }
+.funnel-step:nth-child(2) .funnel-badge { background: rgba(2,73,171,0.4); color: #7baee8; }
+.funnel-step:nth-child(3) .funnel-badge { background: rgba(239,149,96,0.2); color: var(--naranja); }
+.funnel-step:nth-child(4) .funnel-badge { background: rgba(239,149,96,0.3); color: var(--naranja); }
+.funnel-step:nth-child(5) .funnel-badge { background: rgba(255,215,0,0.15); color: #ffd700; }
+
+.funnel-arrow {
+  text-align: center;
+  color: rgba(114,224,238,0.4);
+  font-size: 24px;
+  line-height: 1;
+  margin: 0 auto;
+  display: block;
+}
+
+/* =========== CURSOS =========== */
+#cursos {
+  background: var(--negro);
+  max-width: none;
+  padding: 100px 40px;
+}
+
+.cursos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+  margin-top: 60px;
+}
+
+.curso-card {
+  background: var(--gris);
+  border: 1px solid rgba(114,224,238,0.1);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.35s;
+}
+
+.curso-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(114,224,238,0.35);
+  box-shadow: 0 20px 40px rgba(2,73,171,0.3);
+}
+
+.curso-header {
+  background: linear-gradient(135deg, var(--azul-oscuro), var(--azul));
+  padding: 28px 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.curso-header::after {
+  content: '';
+  position: absolute;
+  bottom: -20px;
+  right: -20px;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: rgba(114,224,238,0.08);
+}
+
+.curso-level {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 100px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.level-basico { background: rgba(114,224,238,0.2); color: var(--celeste); }
+.level-intermedio { background: rgba(239,149,96,0.2); color: var(--naranja); }
+
+.curso-header h3 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--blanco);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  position: relative;
+  z-index: 1;
+}
+
+.curso-emoji {
+  font-size: 40px;
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  z-index: 1;
+}
+
+.curso-body {
+  padding: 24px;
+}
+
+.curso-meta {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.curso-meta span {
+  font-size: 12px;
+  color: rgba(249,251,251,0.5);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.curso-desc {
+  font-size: 14px;
+  color: rgba(249,251,251,0.65);
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.curso-topics {
+  list-style: none;
+  margin-bottom: 24px;
+}
+
+.curso-topics li {
+  font-size: 13px;
+  color: rgba(249,251,251,0.7);
+  padding: 5px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.curso-topics li::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--celeste);
+  flex-shrink: 0;
+}
+
+.curso-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 16px;
+  border-top: 1px solid rgba(114,224,238,0.1);
+}
+
+.curso-price {
+  font-family: 'Black Ops One', sans-serif;
+  font-size: 22px;
+  color: var(--naranja);
+}
+
+.curso-price small {
+  font-family: 'Barlow', sans-serif;
+  font-size: 11px;
+  color: rgba(249,251,251,0.4);
+  font-weight: 400;
+  display: block;
+}
+
+.btn-curso {
+  background: var(--azul);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  border: 2px solid var(--azul);
+  transition: all 0.25s;
+  cursor: pointer;
+}
+
+.btn-curso:hover {
+  background: transparent;
+  color: var(--celeste);
+  border-color: var(--celeste);
+}
+
+/* =========== CONTENIDO DIGITAL =========== */
+#contenido {
+  background: #050d20;
+  max-width: none;
+  padding: 100px 40px;
+}
+
+.plataformas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  margin-top: 60px;
+}
+
+.plataforma-card {
+  background: var(--gris);
+  border: 1px solid rgba(114,224,238,0.1);
+  border-radius: 12px;
+  padding: 28px 20px;
+  text-align: center;
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+.plataforma-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(114,224,238,0.3);
+}
+
+.plataforma-icon { font-size: 48px; margin-bottom: 12px; }
+
+.plataforma-card h4 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+
+.plataforma-card p {
+  font-size: 13px;
+  color: rgba(249,251,251,0.55);
+}
+
+.contenido-tipos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.contenido-tipo {
+  background: rgba(2,73,171,0.15);
+  border: 1px solid rgba(114,224,238,0.12);
+  border-radius: 8px;
+  padding: 16px;
+  text-align: center;
+  font-size: 13px;
+  color: rgba(249,251,251,0.7);
+  font-weight: 500;
+}
+
+.contenido-tipo .tipo-icon { font-size: 24px; margin-bottom: 8px; }
+
+/* =========== TIENDA =========== */
+#tienda {
+  background: linear-gradient(180deg, #050d20, var(--negro));
+  max-width: none;
+  padding: 100px 40px;
+}
+
+.tienda-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  margin-top: 60px;
+}
+
+.producto-card {
+  background: var(--gris);
+  border: 1px solid rgba(114,224,238,0.1);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.35s;
+}
+
+.producto-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(239,149,96,0.35);
+}
+
+.producto-img {
+  height: 160px;
+  background: linear-gradient(135deg, var(--azul-oscuro), var(--gris-medio));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 64px;
+  position: relative;
+  overflow: hidden;
+}
+
+.producto-img::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 50%, rgba(0,0,0,0.3));
+}
+
+.producto-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: var(--naranja);
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 100px;
+  z-index: 1;
+}
+
+.producto-body { padding: 20px; }
+
+.producto-cat {
+  font-size: 11px;
+  color: var(--celeste);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.producto-card h4 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--blanco);
+  margin-bottom: 8px;
+}
+
+.producto-card p {
+  font-size: 12px;
+  color: rgba(249,251,251,0.5);
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+
+.producto-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.producto-price {
+  font-family: 'Black Ops One', sans-serif;
+  font-size: 18px;
+  color: var(--naranja);
+}
+
+.btn-add {
+  background: rgba(2,73,171,0.4);
+  border: 1px solid var(--azul);
+  color: var(--celeste);
+  padding: 7px 14px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+
+.btn-add:hover {
+  background: var(--azul);
+  color: white;
+}
+
+/* =========== BENEFICIOS =========== */
+#beneficios {
+  background: var(--negro);
+  max-width: none;
+  padding: 100px 40px;
+}
+
+.beneficios-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 24px;
+  margin-top: 60px;
+}
+
+.beneficio-card {
+  background: var(--gris);
+  border: 1px solid rgba(114,224,238,0.08);
+  border-radius: 12px;
+  padding: 32px 28px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.35s;
+}
+
+.beneficio-card:hover {
+  border-color: rgba(239,149,96,0.3);
+  transform: translateY(-4px);
+}
+
+.beneficio-num {
+  font-family: 'Black Ops One', sans-serif;
+  font-size: 72px;
+  color: rgba(2,73,171,0.2);
+  position: absolute;
+  top: -8px;
+  right: 16px;
+  line-height: 1;
+}
+
+.beneficio-icon { font-size: 36px; margin-bottom: 16px; }
+
+.beneficio-card h3 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--blanco);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 10px;
+}
+
+.beneficio-card p {
+  font-size: 14px;
+  color: rgba(249,251,251,0.6);
+  line-height: 1.6;
+}
+
+/* =========== TESTIMONIOS =========== */
+#testimonios {
+  background: #050d20;
+  max-width: none;
+  padding: 100px 40px;
+}
+
+.testimonios-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+  margin-top: 60px;
+}
+
+.testimonio-card {
+  background: var(--gris);
+  border: 1px solid rgba(114,224,238,0.1);
+  border-radius: 12px;
+  padding: 28px;
+  position: relative;
+  transition: all 0.3s;
+}
+
+.testimonio-card:hover {
+  border-color: rgba(114,224,238,0.3);
+  transform: translateY(-4px);
+}
+
+.quote-mark {
+  font-family: 'Black Ops One', sans-serif;
+  font-size: 64px;
+  color: rgba(114,224,238,0.15);
+  line-height: 0.8;
+  margin-bottom: 16px;
+}
+
+.testimonio-text {
+  font-size: 15px;
+  color: rgba(249,251,251,0.75);
+  line-height: 1.7;
+  margin-bottom: 24px;
+  font-style: italic;
+}
+
+.testimonio-stars {
+  color: #ffd700;
+  font-size: 14px;
+  margin-bottom: 16px;
+  letter-spacing: 2px;
+}
+
+.testimonio-autor {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.autor-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--azul), var(--celeste));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Black Ops One', sans-serif;
+  font-size: 16px;
+  color: white;
+  flex-shrink: 0;
+}
+
+.autor-info h5 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--blanco);
+}
+
+.autor-info span {
+  font-size: 12px;
+  color: var(--celeste);
+}
+
+/* =========== CONTACTO =========== */
+#contacto {
+  background: linear-gradient(180deg, #050d20, var(--azul-oscuro));
+  max-width: none;
+  padding: 100px 40px;
+}
+
+.contacto-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.contacto-info {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(114,224,238,0.12);
+  border-radius: 10px;
+}
+
+.contact-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  background: var(--azul);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.contact-item h4 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--blanco);
+  margin-bottom: 4px;
+}
+
+.contact-item p {
+  font-size: 14px;
+  color: rgba(249,251,251,0.6);
+}
+
+.contact-item a {
+  color: var(--celeste);
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.contacto-form {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(114,224,238,0.15);
+  border-radius: 16px;
+  padding: 40px;
+}
+
+.contacto-form h3 {
+  font-family: 'Black Ops One', sans-serif;
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.contacto-form p {
+  font-size: 14px;
+  color: rgba(249,251,251,0.6);
+  margin-bottom: 28px;
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(249,251,251,0.6);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(114,224,238,0.2);
+  border-radius: 6px;
+  padding: 12px 16px;
+  color: var(--blanco);
+  font-family: 'Barlow', sans-serif;
+  font-size: 14px;
+  transition: border-color 0.2s;
+  outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--celeste);
+}
+
+.form-group select option { background: var(--gris); }
+
+.form-group textarea { resize: vertical; min-height: 100px; }
+
+.btn-submit {
+  width: 100%;
+  background: var(--naranja);
+  color: var(--negro);
+  padding: 14px;
+  border: none;
+  border-radius: 6px;
+  font-family: 'Barlow', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s;
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-submit:hover { background: #d4794a; }
+
+/* =========== FOOTER =========== */
+footer {
+  background: var(--negro);
+  border-top: 1px solid rgba(114,224,238,0.1);
+  padding: 60px 40px 32px;
+}
+
+.footer-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 48px;
+  margin-bottom: 48px;
+}
+
+.footer-brand p {
+  font-size: 14px;
+  color: rgba(249,251,251,0.5);
+  line-height: 1.7;
+  margin: 16px 0 24px;
+  max-width: 260px;
+}
+
+.social-links {
+  display: flex;
+  gap: 12px;
+}
+
+.social-link {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  border: 1px solid rgba(114,224,238,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  text-decoration: none;
+  transition: all 0.25s;
+  background: rgba(2,73,171,0.1);
+}
+
+.social-link:hover {
+  background: var(--azul);
+  border-color: var(--celeste);
+  transform: translateY(-2px);
+}
+
+.footer-col h5 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--celeste);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 16px;
+}
+
+.footer-col ul { list-style: none; }
+
+.footer-col li {
+  margin-bottom: 10px;
+}
+
+.footer-col a {
+  font-size: 14px;
+  color: rgba(249,251,251,0.5);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer-col a:hover { color: var(--blanco); }
+
+.footer-bottom {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 24px;
+  border-top: 1px solid rgba(114,224,238,0.08);
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.footer-bottom p {
+  font-size: 13px;
+  color: rgba(249,251,251,0.35);
+}
+
+.footer-bottom a {
+  color: rgba(249,251,251,0.4);
+  text-decoration: none;
+  font-size: 13px;
+  transition: color 0.2s;
+}
+
+.footer-bottom a:hover { color: var(--celeste); }
+
+/* =========== WHATSAPP FLOAT =========== */
+.whatsapp-float {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #25D366;
+  color: white;
+  padding: 14px 20px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14px;
+  box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+  transition: all 0.3s;
+  animation: bounce 3s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.whatsapp-float:hover {
+  background: #128C7E;
+  transform: scale(1.05);
+  animation: none;
+}
+
+.whatsapp-float span { font-size: 22px; }
+
+/* =========== DIVIDER =========== */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(114,224,238,0.2), transparent);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* =========== SCROLL ANIMATION =========== */
+.fade-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.7s ease;
+}
+
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========== MOBILE NAV =========== */
+.mobile-menu {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(1,45,116,0.98);
+  backdrop-filter: blur(20px);
+  z-index: 999;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+}
+
+.mobile-menu.open { display: flex; }
+
+.mobile-menu a {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--blanco);
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  transition: color 0.2s;
+}
+
+.mobile-menu a:hover { color: var(--celeste); }
+
+.mobile-close {
+  position: absolute;
+  top: 24px;
+  right: 28px;
+  font-size: 32px;
+  cursor: pointer;
+  color: var(--blanco);
+  background: none;
+  border: none;
+}
+
+/* =========== RESPONSIVE =========== */
+@media (max-width: 900px) {
+  nav { padding: 14px 20px; }
+  .nav-links, .nav-cta { display: none; }
+  .hamburger { display: flex; }
+
+  #hero { padding: 100px 20px 60px; }
+  .hero-content { grid-template-columns: 1fr; }
+  .hero-visual { display: none; }
+  .hero-stats { grid-template-columns: repeat(3, 1fr); }
+
+  #quienes .inner { grid-template-columns: 1fr; gap: 48px; }
+  .values-grid { grid-template-columns: 1fr 1fr; }
+
+  section, .full-section { padding: 60px 20px; }
+  #servicios, #cursos, #tienda, #beneficios, #testimonios, #contenido { padding: 60px 20px; }
+  #quienes, #embudo, #contacto { padding: 60px 20px; }
+
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .contacto-wrapper { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+
+  .funnel-step { clip-path: none; width: 100% !important; }
+
+  .whatsapp-float .label { display: none; }
+  .whatsapp-float { padding: 14px; border-radius: 50%; }
+}
+
+@media (max-width: 520px) {
+  .hero-btns { flex-direction: column; }
+  .hero-stats { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+}
+
+/* =========== SHIELD SVG =========== */
+.shield-svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 30px rgba(114,224,238,0.3));
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <svg width="36" height="36" viewBox="0 0 100 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M50 2L94 20V55C94 78 74 98 50 108C26 98 6 78 6 55V20L50 2Z" fill="#0249AB" stroke="#72E0EE" stroke-width="3"/>
+      <path d="M50 2L94 20V55C94 78 74 98 50 108C26 98 6 78 6 55V20L50 2Z" fill="none" stroke="#EF9560" stroke-width="1.5" stroke-dasharray="4 2" opacity="0.6"/>
+    </svg>
+    <div class="nav-logo-text">XAY <span>ACADEMIA</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#quienes">Nosotros</a></li>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#cursos">Cursos</a></li>
+    <li><a href="#tienda">Tienda</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+    <li><a href="https://wa.me/521234567890" class="nav-cta" target="_blank">📱 WhatsApp</a></li>
+  </ul>
+  <div class="hamburger" onclick="openMobileMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" onclick="closeMobileMenu()">✕</button>
+  <a href="#quienes" onclick="closeMobileMenu()">Nosotros</a>
+  <a href="#servicios" onclick="closeMobileMenu()">Servicios</a>
+  <a href="#cursos" onclick="closeMobileMenu()">Cursos</a>
+  <a href="#tienda" onclick="closeMobileMenu()">Tienda</a>
+  <a href="#contacto" onclick="closeMobileMenu()">Contacto</a>
+  <a href="https://wa.me/521234567890" style="color:#25D366">📱 WhatsApp</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow-2"></div>
+
+  <div class="hero-content">
+    <div>
+      <div class="hero-badge">🔧 Academia Técnica · Est. 2026</div>
+      <h1 class="hero-title">
+        Aprende a<br>
+        <span class="accent">Reparar</span> y<br>
+        <span class="accent-orange">Generar</span><br>
+        Ingresos
+      </h1>
+      <p class="hero-subtitle">
+        XAY Soluciones se transforma en la academia técnica líder del Estado de México. Aprende reparación y mantenimiento de electrodomésticos, accede a refacciones originales y construye tu propio negocio con nosotros.
+      </p>
+      <div class="hero-btns">
+        <a href="#cursos" class="btn-primary">🎓 Aprender Reparación</a>
+        <a href="#cursos" class="btn-secondary">📚 Ver Cursos</a>
+        <a href="https://wa.me/521234567890" class="btn-whatsapp" target="_blank">
+          <span>💬</span> WhatsApp
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-num">6+</div>
+          <div class="stat-label">Años de<br>Experiencia</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">500+</div>
+          <div class="stat-label">Equipos<br>Reparados</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">6M</div>
+          <div class="stat-label">Garantía<br>por Escrito</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-shield">
+        <svg class="shield-svg" viewBox="0 0 300 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="shieldGrad" x1="0" y1="0" x2="300" y2="320" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#012d74"/>
+              <stop offset="100%" stop-color="#0249AB"/>
+            </linearGradient>
+            <filter id="glow">
+              <feGaussianBlur stdDeviation="4" result="blur"/>
+              <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+            </filter>
+          </defs>
+          <!-- Shield base -->
+          <path d="M150 8L285 55V145C285 225 225 290 150 312C75 290 15 225 15 145V55L150 8Z" fill="url(#shieldGrad)"/>
+          <!-- Shield stroke outer -->
+          <path d="M150 8L285 55V145C285 225 225 290 150 312C75 290 15 225 15 145V55L150 8Z" fill="none" stroke="#EF9560" stroke-width="3"/>
+          <!-- Shield stroke inner -->
+          <path d="M150 22L272 65V145C272 216 217 276 150 296C83 276 28 216 28 145V65L150 22Z" fill="none" stroke="#72E0EE" stroke-width="2"/>
+          <!-- Snowflake center -->
+          <g transform="translate(150,140)" filter="url(#glow)">
+            <!-- Main cross -->
+            <line x1="0" y1="-50" x2="0" y2="50" stroke="#72E0EE" stroke-width="5" stroke-linecap="round"/>
+            <line x1="-50" y1="0" x2="50" y2="0" stroke="#72E0EE" stroke-width="5" stroke-linecap="round"/>
+            <!-- Diagonals -->
+            <line x1="-35" y1="-35" x2="35" y2="35" stroke="#72E0EE" stroke-width="3" stroke-linecap="round"/>
+            <line x1="35" y1="-35" x2="-35" y2="35" stroke="#72E0EE" stroke-width="3" stroke-linecap="round"/>
+            <!-- Branch decorations -->
+            <line x1="-12" y1="-38" x2="0" y2="-50" stroke="#72E0EE" stroke-width="3" stroke-linecap="round"/>
+            <line x1="12" y1="-38" x2="0" y2="-50" stroke="#72E0EE" stroke-width="3" stroke-linecap="round"/>
+            <line x1="-12" y1="38" x2="0" y2="50" stroke="#72E0EE" stroke-width="3" stroke-linecap="round"/>
+            <line x1="12" y1="38" x2="0" y2="50" stroke="#72E0EE" stroke-width="3" stroke-linecap="round"/>
+            <line x1="-38" y1="-12" x2="-50" y2="0" stroke="#72E0EE" stroke-width="3" stroke-linecap="round"/>
+            <line x1="-38" y1="12" x2="-50" y2="0" stroke="#72E0EE" stroke-width="3" stroke-linecap="round"/>
+            <line x1="38" y1="-12" x2="50" y2="0" stroke="#72E0EE" stroke-width="3" stroke-linecap="round"/>
+            <line x1="38" y1="12" x2="50" y2="0" stroke="#72E0EE" stroke-width="3" stroke-linecap="round"/>
+            <!-- Center dot -->
+            <circle cx="0" cy="0" r="8" fill="#72E0EE"/>
+            <circle cx="0" cy="0" r="4" fill="white"/>
+          </g>
+          <!-- XAY text -->
+          <text x="150" y="230" text-anchor="middle" font-family="'Black Ops One', sans-serif" font-size="42" fill="#EF9560" letter-spacing="2">XAY</text>
+          <text x="150" y="255" text-anchor="middle" font-family="'Barlow Condensed', sans-serif" font-size="16" font-weight="700" fill="white" letter-spacing="4">ACADEMIA</text>
+          <!-- Horizontal lines -->
+          <line x1="30" y1="200" x2="270" y2="200" stroke="#72E0EE" stroke-width="1.5" opacity="0.5"/>
+          <line x1="30" y1="205" x2="270" y2="205" stroke="#EF9560" stroke-width="0.8" opacity="0.4"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIÉNES SOMOS -->
+<div class="section-divider"></div>
+<div id="quienes">
+  <div class="inner">
+    <div class="fade-up">
+      <span class="section-label">Nuestra Historia</span>
+      <h2 class="section-title">De Taller a<br><span class="accent">Academia Digital</span></h2>
+      <p class="section-desc" style="margin-bottom:48px">Con más de 6 años reparando electrodomésticos en Zumpango, Tecámac y Ojo de Agua, XAY Soluciones evoluciona hacia un modelo más seguro, educativo y profesional.</p>
+
+      <div class="quienes-timeline">
+        <div class="timeline-item">
+          <div class="timeline-icon">🔧</div>
+          <div class="timeline-content">
+            <h4>Origen: Servicio Técnico de Confianza</h4>
+            <p>Nacimos para combatir las estafas en reparación de electrodomésticos. Transparencia total, diagnóstico honesto y garantía de 6 meses por escrito.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-icon">📱</div>
+          <div class="timeline-content">
+            <h4>Evolución: Presencia Digital</h4>
+            <p>Construimos una comunidad en redes sociales compartiendo tips, tutoriales y diagnósticos. Más de 500 clientes satisfechos nos respaldan.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-icon">🎓</div>
+          <div class="timeline-content">
+            <h4>Hoy: Academia Técnica Profesional</h4>
+            <p>Ahora enseñamos lo que sabemos. Cursos prácticos, venta de refacciones y herramientas, y comunidad de técnicos en crecimiento.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fade-up">
+      <span class="section-label">Nuestros Valores</span>
+      <h2 class="section-title" style="margin-bottom:32px">Lo que nos<br><span class="accent-orange">Define</span></h2>
+      <div class="values-grid">
+        <div class="value-card">
+          <div class="value-icon">🛡️</div>
+          <h4>Sinceridad Radical</h4>
+          <p>Decimos siempre la verdad técnica. Si un aparato no tiene reparación, te lo decimos primero.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">⚙️</div>
+          <h4>Disciplina Técnica</h4>
+          <p>No improvisamos. Precisión de ingeniería en cada diagnóstico y reparación.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">⚡</div>
+          <h4>Urgencia Comprometida</h4>
+          <p>Respuesta en menos de 3 horas. Un equipo detenido es una familia en pausa.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">📋</div>
+          <h4>Garantía Real</h4>
+          <p>6 meses de garantía por escrito. No palabras, sino compromiso documentado.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICIOS -->
+<div class="section-divider"></div>
+<div id="servicios">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="fade-up" style="margin-bottom:0">
+      <span class="section-label">Lo que ofrecemos</span>
+      <h2 class="section-title">Servicios <span class="accent">Profesionales</span></h2>
+      <p class="section-desc">Desde capacitación técnica hasta venta de insumos, cubrimos todo el ecosistema del técnico moderno.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card featured fade-up">
+        <div class="service-num">01</div>
+        <div class="service-icon">🎓</div>
+        <h3>Cursos de Reparación</h3>
+        <p>Aprende a reparar lavadoras, refrigeradores y más con técnicas profesionales y métodos validados.</p>
+        <span class="service-tag">⭐ Más Popular</span>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-num">02</div>
+        <div class="service-icon">🔨</div>
+        <h3>Talleres Técnicos</h3>
+        <p>Sesiones presenciales y en línea con práctica real en electrodomésticos reales. Aprende haciendo.</p>
+        <span class="service-tag">Práctico</span>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-num">03</div>
+        <div class="service-icon">🔩</div>
+        <h3>Venta de Refacciones</h3>
+        <p>Refacciones originales y compatibles para las marcas más importantes del mercado mexicano.</p>
+        <span class="service-tag">Envío Nacional</span>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-num">04</div>
+        <div class="service-icon">🧰</div>
+        <h3>Herramientas Pro</h3>
+        <p>Equipa tu taller con las herramientas correctas. Multímetros, manómetros, soldadores y más.</p>
+        <span class="service-tag">Calidad Garantizada</span>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-num">05</div>
+        <div class="service-icon">💡</div>
+        <h3>Asesorías Técnicas</h3>
+        <p>¿Tienes un caso complejo? Agenda una consulta 1:1 con nuestros técnicos certificados.</p>
+        <span class="service-tag">Personalizado</span>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-num">06</div>
+        <div class="service-icon">🏠</div>
+        <h3>Mantenimiento Básico</h3>
+        <p>Aprende a realizar mantenimiento preventivo y extender la vida útil de los equipos.</p>
+        <span class="service-tag">Preventivo</span>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-num">07</div>
+        <div class="service-icon">🤝</div>
+        <h3>Reparación Selectiva</h3>
+        <p>Servicio de reparación disponible exclusivamente para clientes de confianza y comunidad XAY.</p>
+        <span class="service-tag">Exclusivo</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EMBUDO DIGITAL -->
+<div class="section-divider"></div>
+<div id="embudo">
+  <div style="max-width:1200px;margin:0 auto;text-align:center;">
+    <div class="fade-up">
+      <span class="section-label">Ecosistema Digital</span>
+      <h2 class="section-title">Cómo <span class="accent">Funciona</span> Nuestro<br>Modelo de <span class="accent-orange">Negocio</span></h2>
+      <p class="section-desc" style="margin:0 auto;text-align:center">Un embudo diseñado para llevarte desde la primera vista hasta convertirte en parte de nuestra comunidad técnica.</p>
+    </div>
+
+    <div class="funnel-wrapper fade-up">
+      <div class="funnel-step">
+        <div class="funnel-icon">📲</div>
+        <div class="funnel-info">
+          <h4>Contenido en Redes</h4>
+          <p>TikTok, Facebook, Reels con tips, tutoriales y diagnósticos</p>
+        </div>
+        <span class="funnel-badge">Alcance</span>
+      </div>
+      <div class="funnel-arrow">▼</div>
+      <div class="funnel-step">
+        <div class="funnel-icon">💬</div>
+        <div class="funnel-info">
+          <h4>Captación por WhatsApp</h4>
+          <p>Consultas gratuitas y atención directa personalizada</p>
+        </div>
+        <span class="funnel-badge">Contacto</span>
+      </div>
+      <div class="funnel-arrow">▼</div>
+      <div class="funnel-step">
+        <div class="funnel-icon">🎓</div>
+        <div class="funnel-info">
+          <h4>Venta de Cursos</h4>
+          <p>Cursos individuales o paquetes de capacitación técnica</p>
+        </div>
+        <span class="funnel-badge">Conversión</span>
+      </div>
+      <div class="funnel-arrow">▼</div>
+      <div class="funnel-step">
+        <div class="funnel-icon">🛒</div>
+        <div class="funnel-info">
+          <h4>Tienda de Insumos</h4>
+          <p>Refacciones, herramientas y kits para técnicos activos</p>
+        </div>
+        <span class="funnel-badge">Recurrencia</span>
+      </div>
+      <div class="funnel-arrow">▼</div>
+      <div class="funnel-step">
+        <div class="funnel-icon">🏆</div>
+        <div class="funnel-info">
+          <h4>Comunidad / Membresía</h4>
+          <p>Red de técnicos XAY con acceso exclusivo a contenido premium</p>
+        </div>
+        <span class="funnel-badge">Lealtad</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CURSOS -->
+<div class="section-divider"></div>
+<div id="cursos">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="fade-up">
+      <span class="section-label">Capacitación Técnica</span>
+      <h2 class="section-title">Nuestros <span class="accent">Cursos</span></h2>
+      <p class="section-desc">Aprende con metodología práctica. Cada curso incluye video, material descargable y soporte directo por WhatsApp.</p>
+    </div>
+    <div class="cursos-grid">
+      <div class="curso-card fade-up">
+        <div class="curso-header">
+          <span class="curso-level level-basico">Básico</span>
+          <h3>Reparación de Lavadoras</h3>
+          <span class="curso-emoji">🫧</span>
+        </div>
+        <div class="curso-body">
+          <div class="curso-meta">
+            <span>⏱️ 8 horas</span>
+            <span>📹 12 videos</span>
+            <span>📄 Material</span>
+          </div>
+          <p class="curso-desc">Aprende a diagnosticar y reparar las fallas más comunes en lavadoras de las marcas principales del mercado.</p>
+          <ul class="curso-topics">
+            <li>Diagnóstico eléctrico básico</li>
+            <li>Fallas de motor y transmisión</li>
+            <li>Sistema de agua y drenaje</li>
+            <li>Panel de control y timers</li>
+          </ul>
+          <div class="curso-footer">
+            <div class="curso-price">$799<small>MXN · Pago único</small></div>
+            <a href="https://wa.me/521234567890" class="btn-curso" target="_blank">Inscribirme</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="curso-card fade-up">
+        <div class="curso-header">
+          <span class="curso-level level-basico">Básico</span>
+          <h3>Fallas en Refrigeradores</h3>
+          <span class="curso-emoji">❄️</span>
+        </div>
+        <div class="curso-body">
+          <div class="curso-meta">
+            <span>⏱️ 10 horas</span>
+            <span>📹 15 videos</span>
+            <span>📄 Material</span>
+          </div>
+          <p class="curso-desc">El refrigerador es el aparato más solicitado. Aprende a diagnosticar desde el termostato hasta el sistema de refrigeración.</p>
+          <ul class="curso-topics">
+            <li>Sistema de refrigeración</li>
+            <li>Diagnóstico de compresor</li>
+            <li>Termostatos y sensores</li>
+            <li>Fallas de enfriamiento</li>
+          </ul>
+          <div class="curso-footer">
+            <div class="curso-price">$899<small>MXN · Pago único</small></div>
+            <a href="https://wa.me/521234567890" class="btn-curso" target="_blank">Inscribirme</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="curso-card fade-up">
+        <div class="curso-header">
+          <span class="curso-level level-basico">Básico</span>
+          <h3>Mantenimiento de Microondas</h3>
+          <span class="curso-emoji">📡</span>
+        </div>
+        <div class="curso-body">
+          <div class="curso-meta">
+            <span>⏱️ 5 horas</span>
+            <span>📹 8 videos</span>
+            <span>📄 Material</span>
+          </div>
+          <p class="curso-desc">Microondas con baja potencia, que no calienta, ruidos extraños. Aprende a resolverlos de forma segura.</p>
+          <ul class="curso-topics">
+            <li>Seguridad eléctrica básica</li>
+            <li>Magnetrón y capacitor</li>
+            <li>Plato giratorio y motor</li>
+            <li>Panel de control digital</li>
+          </ul>
+          <div class="curso-footer">
+            <div class="curso-price">$499<small>MXN · Pago único</small></div>
+            <a href="https://wa.me/521234567890" class="btn-curso" target="_blank">Inscribirme</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="curso-card fade-up">
+        <div class="curso-header">
+          <span class="curso-level level-basico">Básico</span>
+          <h3>Reparación de Licuadoras</h3>
+          <span class="curso-emoji">🌀</span>
+        </div>
+        <div class="curso-body">
+          <div class="curso-meta">
+            <span>⏱️ 4 horas</span>
+            <span>📹 6 videos</span>
+            <span>📄 Material</span>
+          </div>
+          <p class="curso-desc">Empieza aquí si eres nuevo. La licuadora es el aparato ideal para aprender diagnóstico eléctrico básico.</p>
+          <ul class="curso-topics">
+            <li>Motor universal y carbones</li>
+            <li>Interruptores y velocidades</li>
+            <li>Cuchillas y base</li>
+            <li>Ruidos y vibraciones</li>
+          </ul>
+          <div class="curso-footer">
+            <div class="curso-price">$349<small>MXN · Pago único</small></div>
+            <a href="https://wa.me/521234567890" class="btn-curso" target="_blank">Inscribirme</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="curso-card fade-up">
+        <div class="curso-header">
+          <span class="curso-level level-intermedio">Intermedio</span>
+          <h3>Diagnóstico de Electrodomésticos</h3>
+          <span class="curso-emoji">🔬</span>
+        </div>
+        <div class="curso-body">
+          <div class="curso-meta">
+            <span>⏱️ 12 horas</span>
+            <span>📹 18 videos</span>
+            <span>📄 Material</span>
+          </div>
+          <p class="curso-desc">El curso completo para quien quiere montar su propio servicio técnico. Metodología de diagnóstico universal.</p>
+          <ul class="curso-topics">
+            <li>Uso de multímetro profesional</li>
+            <li>Lectura de diagramas eléctricos</li>
+            <li>Diagnóstico por síntomas</li>
+            <li>Cotización y atención al cliente</li>
+          </ul>
+          <div class="curso-footer">
+            <div class="curso-price">$1,299<small>MXN · Pago único</small></div>
+            <a href="https://wa.me/521234567890" class="btn-curso" target="_blank">Inscribirme</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTENIDO DIGITAL -->
+<div class="section-divider"></div>
+<div id="contenido">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="fade-up">
+      <span class="section-label">Academia Digital</span>
+      <h2 class="section-title">Contenido en <span class="accent">Redes</span></h2>
+      <p class="section-desc">Seguinos en todas las plataformas para tips diarios, tutoriales gratuitos y diagnósticos en tiempo real.</p>
+    </div>
+    <div class="plataformas-grid fade-up">
+      <div class="plataforma-card">
+        <div class="plataforma-icon">🎵</div>
+        <h4 style="color:#ff0050">TikTok</h4>
+        <p>Videos cortos con tips rápidos de reparación. El formato favorito de los técnicos</p>
+      </div>
+      <div class="plataforma-card">
+        <div class="plataforma-icon">📘</div>
+        <h4 style="color:#1877F2">Facebook</h4>
+        <p>Tutoriales completos, grupos de técnicos y atención al cliente directa</p>
+      </div>
+      <div class="plataforma-card">
+        <div class="plataforma-icon">📸</div>
+        <h4 style="color:#E1306C">Instagram</h4>
+        <p>Reels educativos, antes/después de reparaciones y vida de taller</p>
+      </div>
+      <div class="plataforma-card">
+        <div class="plataforma-icon">▶️</div>
+        <h4 style="color:#FF0000">YouTube</h4>
+        <p>Cursos gratuitos, diagnósticos completos y casos de estudio reales</p>
+      </div>
+      <div class="plataforma-card">
+        <div class="plataforma-icon">💬</div>
+        <h4 style="color:#25D366">WhatsApp</h4>
+        <p>Canal de difusión con tips, ofertas exclusivas y soporte técnico</p>
+      </div>
+    </div>
+    <div class="contenido-tipos fade-up">
+      <div class="contenido-tipo">
+        <div class="tipo-icon">🎬</div>
+        Tutoriales Paso a Paso
+      </div>
+      <div class="contenido-tipo">
+        <div class="tipo-icon">💡</div>
+        Tips de Diagnóstico
+      </div>
+      <div class="contenido-tipo">
+        <div class="tipo-icon">🔴</div>
+        Lives en Vivo
+      </div>
+      <div class="contenido-tipo">
+        <div class="tipo-icon">📖</div>
+        Guías Descargables
+      </div>
+      <div class="contenido-tipo">
+        <div class="tipo-icon">⚠️</div>
+        Errores Comunes
+      </div>
+      <div class="contenido-tipo">
+        <div class="tipo-icon">💰</div>
+        Consejos de Negocio
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TIENDA -->
+<div class="section-divider"></div>
+<div id="tienda">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="fade-up">
+      <span class="section-label">Catálogo</span>
+      <h2 class="section-title">Tienda de <span class="accent">Refacciones</span> y <span class="accent-orange">Herramientas</span></h2>
+      <p class="section-desc">Todo lo que necesitas para tu taller técnico en un solo lugar, con envío a toda la República.</p>
+    </div>
+    <div class="tienda-grid">
+      <div class="producto-card fade-up">
+        <div class="producto-img">🔧<span class="producto-badge">Nuevo</span></div>
+        <div class="producto-body">
+          <div class="producto-cat">Herramientas</div>
+          <h4>Kit de Herramientas Básico</h4>
+          <p>Destornilladores, pinzas y llaves esenciales para electrodomésticos</p>
+          <div class="producto-footer">
+            <div class="producto-price">$450</div>
+            <button class="btn-add" onclick="window.open('https://wa.me/521234567890','_blank')">+ Pedir</button>
+          </div>
+        </div>
+      </div>
+      <div class="producto-card fade-up">
+        <div class="producto-img">📊<span class="producto-badge">Popular</span></div>
+        <div class="producto-body">
+          <div class="producto-cat">Instrumentos</div>
+          <h4>Multímetro Digital Pro</h4>
+          <p>Medición de voltaje, corriente y resistencia con alta precisión</p>
+          <div class="producto-footer">
+            <div class="producto-price">$320</div>
+            <button class="btn-add" onclick="window.open('https://wa.me/521234567890','_blank')">+ Pedir</button>
+          </div>
+        </div>
+      </div>
+      <div class="producto-card fade-up">
+        <div class="producto-img">❄️</div>
+        <div class="producto-body">
+          <div class="producto-cat">Refacciones</div>
+          <h4>Termostato Universal</h4>
+          <p>Compatible con las principales marcas de refrigeradores del mercado</p>
+          <div class="producto-footer">
+            <div class="producto-price">$180</div>
+            <button class="btn-add" onclick="window.open('https://wa.me/521234567890','_blank')">+ Pedir</button>
+          </div>
+        </div>
+      </div>
+      <div class="producto-card fade-up">
+        <div class="producto-img">🌀<span class="producto-badge">Oferta</span></div>
+        <div class="producto-body">
+          <div class="producto-cat">Refacciones</div>
+          <h4>Carbones para Motor</h4>
+          <p>Set de carbones compatible con lavadoras Mabe, LG, Samsung y más</p>
+          <div class="producto-footer">
+            <div class="producto-price">$85</div>
+            <button class="btn-add" onclick="window.open('https://wa.me/521234567890','_blank')">+ Pedir</button>
+          </div>
+        </div>
+      </div>
+      <div class="producto-card fade-up">
+        <div class="producto-img">🧰</div>
+        <div class="producto-body">
+          <div class="producto-cat">Kits</div>
+          <h4>Kit Inicio de Taller</h4>
+          <p>Todo lo necesario para montar tu primer servicio técnico desde cero</p>
+          <div class="producto-footer">
+            <div class="producto-price">$1,200</div>
+            <button class="btn-add" onclick="window.open('https://wa.me/521234567890','_blank')">+ Pedir</button>
+          </div>
+        </div>
+      </div>
+      <div class="producto-card fade-up">
+        <div class="producto-img">⚡</div>
+        <div class="producto-body">
+          <div class="producto-cat">Insumos</div>
+          <h4>Cinta Aislante Profesional</h4>
+          <p>Alta temperatura, para trabajos de reparación eléctrica seguros</p>
+          <div class="producto-footer">
+            <div class="producto-price">$45</div>
+            <button class="btn-add" onclick="window.open('https://wa.me/521234567890','_blank')">+ Pedir</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:40px">
+      <a href="https://wa.me/521234567890" class="btn-primary" target="_blank" style="display:inline-flex">
+        🛒 Ver Catálogo Completo por WhatsApp
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- BENEFICIOS -->
+<div class="section-divider"></div>
+<div id="beneficios">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="fade-up" style="text-align:center;margin-bottom:0">
+      <span class="section-label">¿Por qué elegirnos?</span>
+      <h2 class="section-title">Beneficios de <span class="accent">Aprender</span> con XAY</h2>
+      <p class="section-desc" style="margin:0 auto;text-align:center">Invertir en conocimiento técnico es la decisión más rentable que puedes tomar.</p>
+    </div>
+    <div class="beneficios-grid">
+      <div class="beneficio-card fade-up">
+        <div class="beneficio-num">01</div>
+        <div class="beneficio-icon">🎯</div>
+        <h3>Aprende un Oficio</h3>
+        <p>La reparación de electrodomésticos es una habilidad que siempre tendrá demanda. Fórmate para ser independiente.</p>
+      </div>
+      <div class="beneficio-card fade-up">
+        <div class="beneficio-num">02</div>
+        <div class="beneficio-icon">💰</div>
+        <h3>Genera Ingresos</h3>
+        <p>Un técnico en Zumpango puede ganar desde $500 hasta $2,000 por servicio. ¿Cuántos servicios haces al día?</p>
+      </div>
+      <div class="beneficio-card fade-up">
+        <div class="beneficio-num">03</div>
+        <div class="beneficio-icon">🏠</div>
+        <h3>Aprende desde Casa</h3>
+        <p>Todos nuestros cursos son digitales. Aprende a tu ritmo, en tu tiempo, desde donde estés.</p>
+      </div>
+      <div class="beneficio-card fade-up">
+        <div class="beneficio-num">04</div>
+        <div class="beneficio-icon">💸</div>
+        <h3>Ahorra Dinero</h3>
+        <p>Repara tus propios electrodomésticos y los de tu familia. El primer ahorro puede pagar el curso completo.</p>
+      </div>
+      <div class="beneficio-card fade-up">
+        <div class="beneficio-num">05</div>
+        <div class="beneficio-icon">🛠️</div>
+        <h3>Capacitación Práctica</h3>
+        <p>Sin teoría inútil. Cada lección está diseñada para que puedas aplicarla el mismo día que la aprendes.</p>
+      </div>
+      <div class="beneficio-card fade-up">
+        <div class="beneficio-num">06</div>
+        <div class="beneficio-icon">🤝</div>
+        <h3>Comunidad de Técnicos</h3>
+        <p>Únete a nuestra red de técnicos XAY. Comparte casos, consigue trabajo y crece junto a otros profesionales.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TESTIMONIOS -->
+<div class="section-divider"></div>
+<div id="testimonios">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="fade-up" style="text-align:center;margin-bottom:0">
+      <span class="section-label">Lo que dicen nuestros alumnos</span>
+      <h2 class="section-title">Testimonios <span class="accent">Reales</span></h2>
+    </div>
+    <div class="testimonios-grid">
+      <div class="testimonio-card fade-up">
+        <div class="quote-mark">"</div>
+        <div class="testimonio-stars">★★★★★</div>
+        <p class="testimonio-text">Tomé el curso de refrigeradores y en dos semanas ya tenía mis primeros clientes. La metodología de XAY es práctica, sin rodeos. Andrei explica como si estuviera a tu lado en el taller.</p>
+        <div class="testimonio-autor">
+          <div class="autor-avatar">JM</div>
+          <div class="autor-info">
+            <h5>José Martínez</h5>
+            <span>Técnico Independiente · Tecámac</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonio-card fade-up">
+        <div class="quote-mark">"</div>
+        <div class="testimonio-stars">★★★★★</div>
+        <p class="testimonio-text">Antes pagaba $800 cada vez que se me descomponía la lavadora. Ahora con lo que aprendí ya la reparo yo mismo. El curso se pagó solo en el primer mes.</p>
+        <div class="testimonio-autor">
+          <div class="autor-avatar">ML</div>
+          <div class="autor-info">
+            <h5>María López</h5>
+            <span>Alumna · Zumpango</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonio-card fade-up">
+        <div class="quote-mark">"</div>
+        <div class="testimonio-stars">★★★★★</div>
+        <p class="testimonio-text">Las refacciones que compré me llegaron perfectas y con buena calidad. Además el trato por WhatsApp es inmediato, te orientan incluso para instalar la pieza. 100% recomendado.</p>
+        <div class="testimonio-autor">
+          <div class="autor-avatar">CR</div>
+          <div class="autor-info">
+            <h5>Carlos Reyes</h5>
+            <span>Técnico · Ojo de Agua</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACTO -->
+<div class="section-divider"></div>
+<div id="contacto">
+  <div class="contacto-wrapper">
+    <div>
+      <span class="section-label fade-up">Hablemos</span>
+      <h2 class="section-title fade-up">¿Listo para<br><span class="accent">Empezar?</span></h2>
+      <p class="section-desc fade-up" style="margin-bottom:40px">Contáctanos por WhatsApp para una respuesta inmediata, o llena el formulario y te respondemos en menos de 3 horas.</p>
+      <div class="contacto-info">
+        <div class="contact-item fade-up">
+          <div class="contact-icon">📱</div>
+          <div>
+            <h4>WhatsApp (Andrei)</h4>
+            <a href="https://wa.me/521234567890" target="_blank">+52 55 1234-5678</a>
+            <p>Respuesta en menos de 1 hora</p>
+          </div>
+        </div>
+        <div class="contact-item fade-up">
+          <div class="contact-icon">📍</div>
+          <div>
+            <h4>Cobertura</h4>
+            <p>Zumpango · Tecámac · Ojo de Agua · Estado de México</p>
+          </div>
+        </div>
+        <div class="contact-item fade-up">
+          <div class="contact-icon">⏰</div>
+          <div>
+            <h4>Horario</h4>
+            <p>Lunes a Sábado · 8:00 am - 7:00 pm</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contacto-form fade-up">
+      <h3>Envíanos un Mensaje</h3>
+      <p>Te respondemos en menos de 3 horas</p>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nombre</label>
+          <input type="text" placeholder="Tu nombre" id="f-nombre">
+        </div>
+        <div class="form-group">
+          <label>Teléfono / WhatsApp</label>
+          <input type="tel" placeholder="55 1234 5678" id="f-tel">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Me interesa</label>
+        <select id="f-interes">
+          <option value="">Selecciona una opción</option>
+          <option>Curso de reparación de lavadoras</option>
+          <option>Curso de refrigeradores</option>
+          <option>Curso de microondas</option>
+          <option>Diagnóstico de electrodomésticos</option>
+          <option>Comprar refacciones</option>
+          <option>Comprar herramientas</option>
+          <option>Asesoría técnica</option>
+          <option>Otro</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Mensaje (opcional)</label>
+        <textarea placeholder="Cuéntanos más sobre lo que necesitas..." id="f-msg"></textarea>
+      </div>
+      <button class="btn-submit" onclick="enviarWA()">
+        💬 Enviar por WhatsApp
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="nav-logo" style="margin-bottom:0">
+        <svg width="32" height="32" viewBox="0 0 100 110" fill="none">
+          <path d="M50 2L94 20V55C94 78 74 98 50 108C26 98 6 78 6 55V20L50 2Z" fill="#0249AB" stroke="#72E0EE" stroke-width="3"/>
+        </svg>
+        <div class="nav-logo-text">XAY <span>ACADEMIA</span></div>
+      </div>
+      <p>La academia técnica de electrodomésticos líder en el Estado de México. Reparación, capacitación y comunidad para técnicos profesionales.</p>
+      <div class="social-links">
+        <a href="#" class="social-link" title="TikTok">🎵</a>
+        <a href="#" class="social-link" title="Facebook">📘</a>
+        <a href="#" class="social-link" title="Instagram">📸</a>
+        <a href="#" class="social-link" title="YouTube">▶️</a>
+        <a href="https://wa.me/521234567890" class="social-link" title="WhatsApp" target="_blank">💬</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Servicios</h5>
+      <ul>
+        <li><a href="#cursos">Cursos Online</a></li>
+        <li><a href="#servicios">Talleres Técnicos</a></li>
+        <li><a href="#tienda">Refacciones</a></li>
+        <li><a href="#tienda">Herramientas</a></li>
+        <li><a href="#servicios">Asesorías</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Academia</h5>
+      <ul>
+        <li><a href="#cursos">Lavadoras</a></li>
+        <li><a href="#cursos">Refrigeradores</a></li>
+        <li><a href="#cursos">Microondas</a></li>
+        <li><a href="#cursos">Diagnóstico</a></li>
+        <li><a href="#cursos">Ver Todos</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Empresa</h5>
+      <ul>
+        <li><a href="#quienes">Nosotros</a></li>
+        <li><a href="#testimonios">Testimonios</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+        <li><a href="#">Aviso de Privacidad</a></li>
+        <li><a href="#">Términos de Uso</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 XAY Soluciones · Academia Técnica · Todos los derechos reservados</p>
+    <div style="display:flex;gap:20px;flex-wrap:wrap">
+      <a href="#">Aviso de Privacidad</a>
+      <a href="#">Términos y Condiciones</a>
+      <a href="#">Política de Devoluciones</a>
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/521234567890" class="whatsapp-float" target="_blank">
+  <span>💬</span>
+  <span class="label">Escríbenos</span>
+</a>
+
+<script>
+// Navbar scroll
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// Mobile menu
+function openMobileMenu() {
+  document.getElementById('mobileMenu').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeMobileMenu() {
+  document.getElementById('mobileMenu').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// Fade animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+// WhatsApp form
+function enviarWA() {
+  const nombre = document.getElementById('f-nombre').value.trim();
+  const tel = document.getElementById('f-tel').value.trim();
+  const interes = document.getElementById('f-interes').value;
+  const msg = document.getElementById('f-msg').value.trim();
+
+  if (!nombre) { alert('Por favor escribe tu nombre'); return; }
+
+  let texto = `Hola XAY Academia! 👋\n\n`;
+  texto += `*Nombre:* ${nombre}\n`;
+  if (tel) texto += `*Teléfono:* ${tel}\n`;
+  if (interes) texto += `*Me interesa:* ${interes}\n`;
+  if (msg) texto += `*Mensaje:* ${msg}\n`;
+  texto += `\n_Enviado desde xaysoluciones.com_`;
+
+  const url = `https://wa.me/521234567890?text=${encodeURIComponent(texto)}`;
+  window.open(url, '_blank');
+}
+
+// Staggered animation for grids
+document.querySelectorAll('.services-grid .service-card, .cursos-grid .curso-card, .beneficios-grid .beneficio-card, .tienda-grid .producto-card').forEach((card, i) => {
+  card.style.transitionDelay = `${(i % 4) * 0.1}s`;
+});
+</script>
+</body>
+</html>
